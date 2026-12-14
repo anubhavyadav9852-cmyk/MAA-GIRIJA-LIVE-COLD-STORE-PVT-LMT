@@ -18,8 +18,8 @@ export function Products() {
         {products.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.1}>
             <article className="glass card group flex h-full flex-col overflow-hidden rounded-[2rem]">
-              <div className="overflow-hidden">
-                <Image src={asset(p.image)} alt={`${p.name} (placeholder image)`} width={800} height={600} className="h-auto w-full transition-transform duration-700 group-hover:scale-106" />
+              <div className="overflow-hidden bg-linear-to-br from-(--brand-deep) to-(--brand-darker)">
+                <Image src={asset(p.image)} alt={`${p.name} (illustration)`} width={800} height={600} className="h-auto w-full transition-transform duration-700 group-hover:scale-106" />
               </div>
               <div className="flex flex-1 flex-col p-7">
                 <h3 className="text-2xl">{p.name}</h3>

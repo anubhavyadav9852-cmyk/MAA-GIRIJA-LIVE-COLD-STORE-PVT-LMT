@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ColorPicker } from "@/components/effects/ColorPicker";
 import { ThemeToggle } from "@/components/effects/ThemeToggle";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
@@ -43,8 +44,9 @@ export function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-1">
+          <ColorPicker />
           <ThemeToggle />
-          <button type="button" aria-label="Open menu" onClick={() => drawer.current?.showModal()} className="grid size-10 place-items-center rounded-full lg:hidden">
+          <button type="button" aria-label="Open menu" onClick={() => drawer.current?.showModal()} className="grid size-9 place-items-center rounded-full sm:size-10 lg:hidden">
             <Icon name="menu" />
           </button>
         </div>

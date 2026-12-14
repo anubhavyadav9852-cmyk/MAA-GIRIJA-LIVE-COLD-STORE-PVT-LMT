@@ -6,10 +6,10 @@ export const site = {
   isDraft: true,
   name: "Maa Girija Live Cold Store Pvt. Ltd.",
   shortName: "Maa Girija Cold Store",
-  product: "Kuhuri Daa",
+  product: "Kukhura Dana",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
-    "Premium Kuhuri Daa supplier. High-quality Kuhuri Daa with trusted service, competitive pricing and reliable supply.",
+    "Premium Kukhura Dana supplier. High-quality Kukhura Dana with trusted service, competitive pricing and reliable supply.",
   phone: "+977 9817811150",
   whatsapp: "9779817811150",
   /** Leave empty to hide email from the site. */
@@ -43,10 +43,10 @@ export const nav = [
 
 export const about = {
   story:
-    "We started with a simple idea: buyers of Kuhuri Daa should get the same quality on the hundredth order as on the first. Today we supply households, retailers and bulk buyers with clear prices and delivery dates we keep.",
+    "We started with a simple idea: buyers of Kukhura Dana should get the same quality on the hundredth order as on the first. Today we supply households, retailers and bulk buyers with clear prices and delivery dates we keep.",
   cards: [
-    { icon: "target", title: "Our mission", text: "Supply dependable Kuhuri Daa at a fair price, and make ordering it easy." },
-    { icon: "eye", title: "Our vision", text: "To be the first name buyers think of when they need Kuhuri Daa." },
+    { icon: "target", title: "Our mission", text: "Supply dependable Kukhura Dana at a fair price, and make ordering it easy." },
+    { icon: "eye", title: "Our vision", text: "To be the first name buyers think of when they need Kukhura Dana." },
     { icon: "clock", title: "Our experience", text: "A team that knows sourcing, storage and transport, and plans ahead for busy seasons." },
     { icon: "shield", title: "Quality commitment", text: "Every lot is checked before dispatch. If something is not right, we put it right." },
   ],
@@ -54,25 +54,25 @@ export const about = {
 
 export const products = [
   {
-    id: "classic",
-    name: "Classic Kuhuri Daa",
-    image: "/images/product-1.svg",
-    text: "Our everyday grade for regular orders.",
-    features: ["Consistent quality", "Flexible quantities", "Steady availability"],
+    id: "b1",
+    name: "B1 Dana",
+    image: "/images/dana-b1.svg",
+    text: "Broiler kukhura ko lagi B1 dana.",
+    features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
   },
   {
-    id: "select",
-    name: "Select Kuhuri Daa",
-    image: "/images/product-2.svg",
-    text: "Hand-picked lots for buyers who want the best.",
-    features: ["Extra quality checks", "Careful packing", "Priority dispatch"],
+    id: "b2",
+    name: "B2 Dana",
+    image: "/images/dana-b2.svg",
+    text: "Broiler kukhura ko lagi B2 dana.",
+    features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
   },
   {
     id: "bulk",
-    name: "Bulk Supply",
-    image: "/images/product-3.svg",
-    text: "Scheduled deliveries for retailers and large buyers.",
-    features: ["Volume pricing", "Delivery schedule", "Dedicated contact"],
+    name: "Thok Supply",
+    image: "/images/dana-stock.svg",
+    text: "Pasal ra farm ko lagi thok ma dana.",
+    features: ["Thok mulya", "Delivery ko samaya tay", "Sidha samparka"],
   },
 ] as const;
 
@@ -93,16 +93,20 @@ export const stats = [
   { label: "Product varieties", value: 3, suffix: "" },
 ] as const;
 
-export const gallery = [1, 2, 3, 4, 5, 6, 7].map((n) => ({
-  src: `/images/gallery-${n}.svg`,
-  alt: `Gallery placeholder ${n}: replace with a photo of your ${site.product}`,
-  width: 800,
-  height: [1000, 600, 800, 1100, 700, 900, 640][n - 1],
-}));
+const galleryItems = [
+  ["dana-b1", "B1 dana ko bora", 600],
+  ["dana-stock", "Milayera rakhiyeka dana ka bora", 600],
+  ["dana-b2", "B2 dana ko bora", 600],
+  ["dana-pellet", "Dana ko illustration", 900],
+  ["dana-truck", "Dana delivery gadi", 600],
+  ["dana-stack", "Godam ma dana ka bora", 900],
+] as const;
 
-/** Sample layout only. Replace with real reviews, published with the customer's permission. */
+export const gallery = galleryItems.map(([file, alt, height]) => ({ src: `/images/${file}.svg`, alt: `${alt} (illustration)`, width: 800, height }));
+
+/** Namuna matra. Replace with real customers' words, published with their permission. */
 export const testimonials = [
-  { name: "Customer name", role: "Retailer, Kathmandu", rating: 5, review: "A real customer's words about quality and consistency go here.", image: "/images/avatar.svg" },
-  { name: "Customer name", role: "Bulk buyer, Pokhara", rating: 5, review: "A real customer's words about delivery and communication go here.", image: "/images/avatar.svg" },
-  { name: "Customer name", role: "Household customer", rating: 4, review: "A real customer's words about price and service go here.", image: "/images/avatar.svg" },
+  { name: "Grahak ko naam", role: "Kukhura farm, Janakpur", rating: 5, review: "Yaha hajurko grahak le dana ko quality bare bhaneko kura aaunechha.", image: "/images/avatar.svg" },
+  { name: "Grahak ko naam", role: "Dana pasal, Dhanusha", rating: 5, review: "Yaha delivery ra sewa bare grahak ko sachcha anubhav aaunechha.", image: "/images/avatar.svg" },
+  { name: "Grahak ko naam", role: "Kisan, Mahottari", rating: 5, review: "Yaha mulya ra byabahar bare grahak ko aafnai kura aaunechha.", image: "/images/avatar.svg" },
 ] as const;

@@ -12,30 +12,36 @@
   --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
+/* Registered so that colour changes fade smoothly. */
+@property --brand { syntax: "<color>"; inherits: true; initial-value: #0f7a5a; }
+
 :root {
   color-scheme: dark;
-  --bg: #090b0a;
-  --surface: #111614;
+  transition: --brand 0.9s ease;
+  --brand-deep: color-mix(in srgb, var(--brand) 62%, black);
+  --brand-darker: color-mix(in srgb, var(--brand) 30%, black);
+  --bg: color-mix(in srgb, var(--brand) 7%, #08090a);
+  --surface: color-mix(in srgb, var(--brand) 11%, #101213);
   --fg: #f2efe6;
   --muted: #a9b2ad;
   --line: rgb(242 239 230 / 0.11);
   --gold: #d2ae66;
-  --emerald: #3ecb9a;
-  --glass: rgb(20 28 25 / 0.55);
-  --glow: rgb(31 160 116 / 0.22);
+  --emerald: color-mix(in srgb, var(--brand) 45%, white);
+  --glass: color-mix(in srgb, var(--surface) 58%, transparent);
+  --glow: color-mix(in srgb, var(--brand) 32%, transparent);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f3f5f2;
+  --bg: color-mix(in srgb, var(--brand) 6%, #f7f7f6);
   --surface: #ffffff;
   --fg: #101613;
   --muted: #4c5752;
   --line: rgb(16 22 19 / 0.12);
   --gold: #765716;
-  --emerald: #0b6b4d;
+  --emerald: color-mix(in srgb, var(--brand) 70%, black);
   --glass: rgb(255 255 255 / 0.66);
-  --glow: rgb(31 160 116 / 0.16);
+  --glow: color-mix(in srgb, var(--brand) 20%, transparent);
 }
 
 html { scroll-behavior: smooth; }

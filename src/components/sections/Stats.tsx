@@ -27,7 +27,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function Stats() {
   return (
-    <section aria-label="Company figures" className="border-y border-line bg-linear-to-r from-[#0a2a20] via-[#0f5c45] to-[#0a2a20] px-5 py-20 text-[#f2efe6]">
+    <section aria-label="Company figures" className="border-y border-line bg-linear-to-r from-(--brand-darker) via-(--brand-deep) to-(--brand-darker) px-5 py-20 text-[#f2efe6]">
       <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-10 text-center lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col-reverse">

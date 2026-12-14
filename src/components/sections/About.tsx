@@ -8,7 +8,7 @@ export function About() {
     <Section id="about" title={`About ${site.name}`}>
       <div className="grid gap-6 lg:grid-cols-2">
         <Reveal type="left" className="h-full">
-          <article className="h-full rounded-[2rem] border border-line bg-linear-to-br from-[#0f5c45] to-[#0a2a20] p-9 text-[#f2efe6] sm:p-12">
+          <article className="h-full rounded-[2rem] border border-line bg-linear-to-br from-(--brand-deep) to-(--brand-darker) p-9 text-[#f2efe6] sm:p-12">
             <h3 className="text-3xl">Company story</h3>
             <p className="mt-6 text-xl leading-relaxed">{about.story}</p>
           </article>

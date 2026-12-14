@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#090b0a" };
 
 // Runs before first paint: restores the theme and skips the loader on repeat visits.
-const boot = `try{var d=document.documentElement;var t=localStorage.getItem("theme");if(t)d.dataset.theme=t;if(sessionStorage.getItem("seen"))d.classList.add("seen");sessionStorage.setItem("seen","1")}catch(e){}`;
+const boot = `try{var d=document.documentElement;var t=localStorage.getItem("theme");if(t)d.dataset.theme=t;var c=localStorage.getItem("brand");if(c&&c!=="auto")d.style.setProperty("--brand",c);if(sessionStorage.getItem("seen"))d.classList.add("seen");sessionStorage.setItem("seen","1")}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

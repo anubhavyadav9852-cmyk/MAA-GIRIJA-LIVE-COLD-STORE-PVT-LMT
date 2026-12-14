@@ -22,7 +22,7 @@ export function Testimonials() {
   }, [hover, paused, reduce]);
 
   return (
-    <Section id="testimonials" title="What customers say" intro={site.isDraft ? "Sample layout. Add real reviews, with each customer's permission, before launch." : undefined}>
+    <Section id="testimonials" title="Grahak haru ko bhanai" intro={site.isDraft ? "Yo namuna matra ho. Grahak ko sachcha naam ra bhanai chhittai thapinechha." : undefined}>
       <div className="mx-auto max-w-3xl" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
         <div className="min-h-72 overflow-hidden" aria-live={paused ? "polite" : "off"}>
           <AnimatePresence mode="wait">

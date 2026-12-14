@@ -28,7 +28,7 @@ export function Gallery() {
       <div className="columns-2 gap-4 lg:columns-3 lg:gap-6">
         {gallery.map((g, i) => (
           <Reveal key={g.src} type="zoom" className="mb-4 break-inside-avoid lg:mb-6">
-            <button type="button" onClick={() => open(i)} aria-label={`Enlarge image ${i + 1}`} className="group block w-full overflow-hidden rounded-3xl border border-line">
+            <button type="button" onClick={() => open(i)} aria-label={`Enlarge image ${i + 1}`} className="group block w-full overflow-hidden rounded-3xl border border-line bg-linear-to-br from-(--brand-deep) to-(--brand-darker)">
               <Image src={asset(g.src)} alt={g.alt} width={g.width} height={g.height} className="h-auto w-full transition-transform duration-700 group-hover:scale-110" />
             </button>
           </Reveal>
@@ -37,7 +37,7 @@ export function Gallery() {
 
       <dialog ref={dialog} aria-label="Image viewer" onKeyDown={onKey} onClick={(e) => e.target === e.currentTarget && dialog.current?.close()} className="m-auto max-w-[94vw] bg-transparent">
         <m.figure key={current.src} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }}>
-          <Image src={asset(current.src)} alt={current.alt} width={current.width} height={current.height} className="mx-auto h-auto max-h-[75vh] w-auto rounded-2xl" />
+          <Image src={asset(current.src)} alt={current.alt} width={current.width} height={current.height} className="mx-auto h-auto max-h-[75vh] w-auto rounded-2xl bg-(--brand-darker)" />
         </m.figure>
         <div className="mt-4 flex justify-center gap-3">
           {([["left", "Previous image", () => step(-1)], ["close", "Close", () => dialog.current?.close()], ["right", "Next image", () => step(1)]] as const).map(([icon, label, action]) => (

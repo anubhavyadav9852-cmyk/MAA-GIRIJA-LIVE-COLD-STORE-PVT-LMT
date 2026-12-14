@@ -19,7 +19,7 @@ export function ThemeToggle() {
   };
 
   return (
-    <button type="button" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="grid size-10 place-items-center rounded-full hover:text-gold">
+    <button type="button" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="grid size-9 sm:size-10 place-items-center rounded-full hover:text-gold">
       <Icon name={theme === "dark" ? "sun" : "moon"} className="size-5" />
     </button>
   );
