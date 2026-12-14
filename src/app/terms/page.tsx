@@ -15,7 +15,7 @@ export default function TermsPage() {
         ["Delivery", "Delivery dates are estimates unless we confirm them as fixed. We will tell you as soon as we expect a delay."],
         ["Quality and returns", "Please inspect goods on arrival and report any problem promptly, with photos where possible."],
         ["Website content", "Images and descriptions are for general information. Please confirm specifications with us before ordering."],
-        ["Law and contact", `These terms are governed by the laws of Nepal. Questions can be sent to ${site.email}.`],
+        ["Law and contact", `These terms are governed by the laws of Nepal. Questions can be sent by phone or WhatsApp to ${site.phone}.`],
       ]}
     />
   );

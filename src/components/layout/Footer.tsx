@@ -34,7 +34,7 @@ export function Footer() {
           <h2 className="text-xl">Contact</h2>
           <address className="mt-4 space-y-3 not-italic text-muted">
             <p><a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="hover:text-gold">{site.phone}</a></p>
-            <p><a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a></p>
+            {site.email && <p><a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a></p>}
             <p>{site.address}</p>
           </address>
         </div>

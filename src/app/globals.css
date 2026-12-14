@@ -39,7 +39,7 @@
 }
 
 html { scroll-behavior: smooth; }
-section[id] { scroll-margin-top: 5rem; }
+section[id] { scroll-margin-top: 7.5rem; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); overflow-x: clip; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

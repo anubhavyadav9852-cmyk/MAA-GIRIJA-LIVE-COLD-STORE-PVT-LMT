@@ -3,7 +3,7 @@
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { site } from "@/lib/site";
+import { telLink, whatsappLink } from "@/lib/site";
 
 export function FloatingActions() {
   const { scrollY } = useScroll();
@@ -19,7 +19,10 @@ export function FloatingActions() {
           </m.button>
         )}
       </AnimatePresence>
-      <m.a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I would like a quote for ${site.product}.`)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" whileHover={{ scale: 1.1 }} className="grid size-14 place-items-center rounded-full bg-[#25d366] text-[#06210f] shadow-[0_8px_30px_-4px_#25d366aa]">
+      <m.a href={telLink} aria-label="Call us" whileHover={{ scale: 1.1 }} className="grid size-14 place-items-center rounded-full bg-linear-to-br from-[#f0d9a4] to-[#a98438] text-[#14110a] shadow-[0_8px_30px_-4px_#d2ae66aa]">
+        <Icon name="phone" className="size-7" />
+      </m.a>
+      <m.a href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" whileHover={{ scale: 1.1 }} className="grid size-14 place-items-center rounded-full bg-[#25d366] text-[#06210f] shadow-[0_8px_30px_-4px_#25d366aa]">
         <Icon name="whatsapp" className="size-8" />
       </m.a>
     </div>

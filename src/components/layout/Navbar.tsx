@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/effects/ThemeToggle";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
-import { nav } from "@/lib/site";
+import { nav, site, telLink, whatsappLink } from "@/lib/site";
 
 export function Navbar() {
   const drawer = useRef<HTMLDialogElement>(null);
@@ -27,6 +27,10 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3">
+      <div className="glass mx-auto mb-2 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-5 rounded-full px-4 py-1.5 text-xs sm:text-sm">
+        <a href={telLink} className="whitespace-nowrap hover:text-gold"><span aria-hidden="true">📞 </span>{site.phone}</a>
+        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap hover:text-gold"><span aria-hidden="true">💬 </span>WhatsApp: {site.phone}</a>
+      </div>
       <nav aria-label="Main" className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full py-2 pl-3 pr-3">
         <Link href="/#home"><Logo /></Link>
         <ul className="hidden items-center gap-1 lg:flex">

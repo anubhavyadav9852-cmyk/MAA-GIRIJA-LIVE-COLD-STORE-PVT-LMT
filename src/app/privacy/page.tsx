@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         ["Who else handles it", "Our hosting provider (Vercel) and email delivery provider (Resend) process data for us. The embedded map is provided by Google, and WhatsApp messages are handled by WhatsApp. Each has its own privacy policy."],
         ["Storage in your browser", "We remember your light or dark theme choice and whether you have seen the loading screen. We do not set advertising cookies. The Google map may set its own cookies."],
         ["How long we keep it", "We keep enquiries only as long as needed to serve you and meet legal record-keeping duties."],
-        ["Your choices", `To see, correct or delete your details, write to ${site.email}.`],
+        ["Your choices", `To see, correct or delete your details, call or WhatsApp ${site.phone}.`],
       ]}
     />
   );

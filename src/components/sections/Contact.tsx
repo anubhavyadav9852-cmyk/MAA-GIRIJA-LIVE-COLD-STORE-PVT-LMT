@@ -2,13 +2,13 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { ContactForm } from "./ContactForm";
-import { site } from "@/lib/site";
+import { site, telLink, whatsappLink } from "@/lib/site";
 
 const channels = [
-  { icon: "phone", label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, "")}` },
-  { icon: "whatsapp", label: "WhatsApp", value: "Start a chat", href: `https://wa.me/${site.whatsapp}` },
-  { icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: "pin", label: "Address", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}` },
+  { icon: "phone", label: "📞 Call", value: site.phone, href: telLink },
+  { icon: "whatsapp", label: "💬 WhatsApp", value: `${site.phone} (click to chat)`, href: whatsappLink },
+  { icon: "pin", label: "📍 Address", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}` },
+  ...(site.email ? [{ icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` } as const] : []),
 ] as const;
 
 export function Contact() {

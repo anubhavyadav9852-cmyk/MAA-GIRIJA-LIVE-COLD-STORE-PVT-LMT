@@ -15,7 +15,7 @@ const jsonLd = {
   description: site.description,
   url: site.url,
   telephone: site.phone,
-  email: site.email,
+  email: site.email || undefined,
   address: site.address,
 };
 

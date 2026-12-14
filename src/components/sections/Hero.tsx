@@ -38,7 +38,7 @@ export function Hero() {
   const fast = useTransform(scrollY, [0, 800], [0, -90]);
 
   return (
-    <section id="home" className="relative flex min-h-svh items-center overflow-hidden px-5 pb-16 pt-28 sm:px-8">
+    <section id="home" className="relative flex min-h-svh items-center overflow-hidden px-5 pb-16 pt-36 sm:px-8">
       <m.div aria-hidden="true" style={{ y: slow }} className="absolute inset-0">
         <div className="aurora -left-40 top-0 size-[34rem] bg-[#0f7a5a]/35" />
         <div className="aurora -right-32 bottom-0 size-[28rem] bg-[#c9a45c]/20 [animation-delay:-7s]" />

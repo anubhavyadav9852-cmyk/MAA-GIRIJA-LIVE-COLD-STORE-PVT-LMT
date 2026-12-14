@@ -9,11 +9,12 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Premium Kuhuri Daa supplier. High-quality Kuhuri Daa with trusted service, competitive pricing and reliable supply.",
-  phone: "+977 980-0000000",
-  whatsapp: "9779800000000",
-  email: "sales@example.com",
-  address: "Your street, Kathmandu, Nepal",
-  mapQuery: "Kathmandu, Nepal",
+  phone: "+977 9817811150",
+  whatsapp: "9779817811150",
+  /** Leave empty to hide email from the site. */
+  email: "" as string,
+  address: "Janakpur, Nepal",
+  mapQuery: "Janakpur, Nepal",
   hours: "Sunday to Friday, 9:00 to 18:00",
   socials: [
     { label: "Facebook", href: "https://facebook.com/", icon: "facebook" },
@@ -21,6 +22,11 @@ export const site = {
     { label: "YouTube", href: "https://youtube.com/", icon: "youtube" },
   ],
 } as const;
+
+export const telLink = `tel:${site.phone.replace(/[^+\d]/g, "")}`;
+export const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  `Hello! I'm interested in your ${site.product} products. Please provide more information and pricing.`,
+)}`;
 
 export const nav = [
   { label: "Home", id: "home" },
