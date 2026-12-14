@@ -2,12 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { products } from "@/lib/site";
-
-type Status = { state: "idle" | "sending" | "sent" | "error"; message?: string };
+import { products, site } from "@/lib/site";
 
 export function ContactForm() {
-  const [status, setStatus] = useState<Status>({ state: "idle" });
+  const [opened, setOpened] = useState(false);
   const [product, setProduct] = useState("");
 
   useEffect(() => {
@@ -16,24 +14,19 @@ export function ContactForm() {
     return () => window.removeEventListener("quote", onQuote);
   }, []);
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    setStatus({ state: "sending" });
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const body = await res.json();
-      if (!res.ok) return setStatus({ state: "error", message: body.error });
-      form.reset();
-      setProduct("");
-      setStatus({ state: "sent", message: "Enquiry sent. We will contact you soon." });
-    } catch {
-      setStatus({ state: "error", message: "Your message was not sent. Check your connection and try again." });
-    }
+    const data = new FormData(e.currentTarget);
+    const lines = [
+      `Name: ${data.get("name")}`,
+      `Phone: ${data.get("phone")}`,
+      data.get("email") ? `Email: ${data.get("email")}` : "",
+      product ? `Product: ${product}` : "",
+      `Message: ${data.get("message")}`,
+    ];
+    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setOpened(true);
   }
 
   return (
@@ -51,9 +44,10 @@ export function ContactForm() {
         </select>
       </label>
       <label className="block text-sm">Message<textarea name="message" required rows={4} maxLength={3000} placeholder="Quantity, delivery location and date" className="field mt-1.5" /></label>
-      <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <Button type="submit" disabled={status.state === "sending"} className="w-full">{status.state === "sending" ? "Sending…" : "Send enquiry"}</Button>
-      <p role="status" className={status.state === "error" ? "text-gold" : "text-emerald"}>{status.message}</p>
+      <Button type="submit" className="w-full">Send on WhatsApp</Button>
+      <p role="status" className="text-sm text-muted">
+        {opened ? "Press send in WhatsApp to finish. If it did not open, call us instead." : "Your message opens in WhatsApp, ready to send."}
+      </p>
     </form>
   );
 }

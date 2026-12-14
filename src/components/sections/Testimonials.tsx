@@ -5,7 +5,7 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
-import { site, testimonials } from "@/lib/site";
+import { asset, site, testimonials } from "@/lib/site";
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
@@ -30,7 +30,7 @@ export function Testimonials() {
               <p className="text-xl text-gold" role="img" aria-label={`${t.rating} out of 5 stars`}>{"★".repeat(t.rating) + "☆".repeat(5 - t.rating)}</p>
               <blockquote className="mt-5 font-display text-2xl leading-relaxed">{t.review}</blockquote>
               <figcaption className="mt-8 flex items-center gap-4">
-                <Image src={t.image} alt="" width={56} height={56} className="rounded-full" />
+                <Image src={asset(t.image)} alt="" width={56} height={56} className="rounded-full" />
                 <span><span className="block font-semibold">{t.name}</span><span className="text-sm text-muted">{t.role}</span></span>
               </figcaption>
             </m.figure>

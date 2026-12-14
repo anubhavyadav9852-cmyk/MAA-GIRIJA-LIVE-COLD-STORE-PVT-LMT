@@ -1,4 +1,4 @@
-# Kuhuri Daa website
+# Maa Girija Live Cold Store website
 
 Next.js 15 (App Router), React, TypeScript, Tailwind CSS 4, Framer Motion.
 
@@ -13,12 +13,13 @@ Next.js 15 (App Router), React, TypeScript, Tailwind CSS 4, Framer Motion.
 3. Have the Privacy Policy and Terms checked for your business.
 4. Set `isDraft: false` in `site.ts`. Until then search engines are told not to index the site.
 
-## Deploy on Vercel
-Push to GitHub, import the repository in Vercel, and add the variables from `.env.example`.
-The contact form sends email through Resend. Without `RESEND_API_KEY` and `CONTACT_TO_EMAIL`
-it tells visitors to use WhatsApp or phone instead. Consider a Vercel firewall rate limit on `/api/contact`.
+## Deploy on GitHub Pages
+In the repository, open Settings > Pages and set Source to "GitHub Actions".
+Each push to `main` then builds and publishes the site (see `.github/workflows/pages.yml`).
+
+The contact form opens WhatsApp with the visitor's message, so no server is needed.
 
 ## Structure
-    src/app          pages, metadata routes, contact API
+    src/app          pages and metadata routes
     src/components   layout, sections, effects, ui
     src/lib/site.ts  all content

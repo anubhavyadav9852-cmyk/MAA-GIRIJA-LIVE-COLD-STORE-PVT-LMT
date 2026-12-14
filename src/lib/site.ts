@@ -4,7 +4,8 @@
  */
 export const site = {
   isDraft: true,
-  name: "Kuhuri Daa Co.",
+  name: "Maa Girija Live Cold Store Pvt. Ltd.",
+  shortName: "Maa Girija Cold Store",
   product: "Kuhuri Daa",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
@@ -27,6 +28,9 @@ export const telLink = `tel:${site.phone.replace(/[^+\d]/g, "")}`;
 export const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
   `Hello! I'm interested in your ${site.product} products. Please provide more information and pricing.`,
 )}`;
+
+/** Prefixes files in /public with the folder the site is served from (needed on GitHub Pages). */
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 export const nav = [
   { label: "Home", id: "home" },
