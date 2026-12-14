@@ -55,17 +55,17 @@ export const about = {
 export const products = [
   {
     id: "b1",
-    name: "B1 Dana",
+    name: "Poshak B1 Dana",
     image: "/images/dana-b1.svg",
     text: "Broiler kukhura ko lagi B1 dana.",
     features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
   },
   {
     id: "b2",
-    name: "B2 Dana",
-    image: "/images/dana-b2.svg",
-    text: "Broiler kukhura ko lagi B2 dana.",
-    features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
+    name: "Poshak B2 Dana",
+    image: "/images/poshak-b2.jpg",
+    text: "Broiler kukhura ko lagi B2 pellet dana, 29 dekhi 42 din samma.",
+    features: ["29 dekhi 42 din ko lagi", "50 kg ko bora", "Made in Nepal"],
   },
   {
     id: "bulk",
@@ -94,15 +94,19 @@ export const stats = [
 ] as const;
 
 const galleryItems = [
+  ["poshak-b2", "Poshak B2 dana ko bora", 900],
   ["dana-b1", "B1 dana ko bora", 600],
   ["dana-stock", "Milayera rakhiyeka dana ka bora", 600],
-  ["dana-b2", "B2 dana ko bora", 600],
   ["dana-pellet", "Dana ko illustration", 900],
   ["dana-truck", "Dana delivery gadi", 600],
   ["dana-stack", "Godam ma dana ka bora", 900],
 ] as const;
 
-export const gallery = galleryItems.map(([file, alt, height]) => ({ src: `/images/${file}.svg`, alt: `${alt} (illustration)`, width: 800, height }));
+export const gallery = galleryItems.map(([file, alt, height]) => {
+  // "poshak-" files are real photos; the others are drawings until photos replace them.
+  const photo = file.startsWith("poshak-");
+  return { src: `/images/${file}.${photo ? "jpg" : "svg"}`, alt: photo ? alt : `${alt} (illustration)`, width: photo ? 1200 : 800, height };
+});
 
 /** Namuna matra. Replace with real customers' words, published with their permission. */
 export const testimonials = [
