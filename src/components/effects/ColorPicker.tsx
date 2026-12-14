@@ -38,6 +38,8 @@ export function ColorPicker() {
       const stored = localStorage.getItem("brand");
       if (stored === "auto") setAuto(true);
       else if (stored) setColor(stored);
+      // First visit: colours change on their own, unless the visitor prefers less motion.
+      else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(true);
     } catch {}
   }, []);
 

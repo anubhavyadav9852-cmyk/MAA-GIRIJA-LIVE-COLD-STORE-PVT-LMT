@@ -2,7 +2,6 @@
 
 import { m, useScroll, useTransform } from "framer-motion";
 import { ButtonLink } from "@/components/ui/Button";
-import { LogoMark } from "@/components/layout/Logo";
 import { site } from "@/lib/site";
 
 const shapes = [
@@ -12,7 +11,7 @@ const shapes = [
   { pos: "right-[4%] bottom-[20%] size-20 rounded-3xl -rotate-12", dur: 11 },
 ];
 
-/** A watch-bezel ring around the logo placeholder: the page's signature element. */
+/** A watch-bezel ring around the business name: the page's signature element. */
 function Seal() {
   return (
     <div className="relative mx-auto grid aspect-square w-full max-w-[26rem] place-items-center">
@@ -23,9 +22,9 @@ function Seal() {
         <circle cx="200" cy="200" r="166" fill="none" stroke="var(--gold)" strokeOpacity="0.35" />
       </svg>
       <div className="glass grid aspect-square w-[72%] place-items-center rounded-full shadow-[0_0_120px_-10px_var(--glow),inset_0_0_60px_var(--glow)]">
-        <div className="text-center">
-          <LogoMark className="mx-auto size-28 sm:size-36" />
-          <p className="mt-3 text-sm text-muted">Your logo</p>
+        <div className="px-4 text-center">
+          <p className="font-display text-4xl leading-tight text-gold sm:text-5xl">Maa Girija</p>
+          <p className="mt-2 text-sm text-muted">Live Cold Store Pvt. Ltd.</p>
         </div>
       </div>
     </div>
