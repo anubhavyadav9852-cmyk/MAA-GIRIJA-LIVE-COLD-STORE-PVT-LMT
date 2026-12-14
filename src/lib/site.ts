@@ -64,7 +64,7 @@ export const products = [
   {
     id: "b2",
     name: "Poshak B2 Dana",
-    image: "/images/poshak-b2.jpg",
+    image: "/images/dana-b2.svg",
     text: "Broiler kukhura ko lagi B2 pellet dana, 29 dekhi 42 din samma.",
     features: ["29 dekhi 42 din ko lagi", "50 kg ko bora", "Made in Nepal"],
   },
@@ -102,7 +102,7 @@ export const stats = [
 ] as const;
 
 const galleryItems = [
-  ["poshak-b2", "Poshak B2 dana ko bora", 900],
+  ["dana-b2", "B2 dana ko bora", 600],
   ["dana-b1", "B1 dana ko bora", 600],
   ["dana-stock", "Milayera rakhiyeka dana ka bora", 600],
   ["dana-pellet", "Dana ko illustration", 900],
