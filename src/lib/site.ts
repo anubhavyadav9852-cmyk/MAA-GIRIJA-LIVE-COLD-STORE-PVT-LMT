@@ -4,12 +4,13 @@
  */
 export const site = {
   isDraft: true,
-  name: "Maa Girija Live Cold Store Pvt. Ltd.",
-  shortName: "Maa Girija Cold Store",
+  name: "Maa Girija Livestock",
+  shortName: "Maa Girija Livestock",
   product: "Kukhura Dana",
+  supplies: "Kukhura Dana ra Challa",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
-    "Premium Kukhura Dana supplier. High-quality Kukhura Dana with trusted service, competitive pricing and reliable supply.",
+    "Maa Girija Livestock, Janakpur. Kukhura dana ra challa supplier with trusted service, competitive pricing and reliable supply.",
   phone: "+977 9817811150",
   whatsapp: "9779817811150",
   /** Leave empty to hide email from the site. */
@@ -26,7 +27,7 @@ export const site = {
 
 export const telLink = `tel:${site.phone.replace(/[^+\d]/g, "")}`;
 export const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-  `Hello! I'm interested in your ${site.product} products. Please provide more information and pricing.`,
+  `Hello! I'm interested in your ${site.supplies} products. Please provide more information and pricing.`,
 )}`;
 
 /** Prefixes files in /public with the folder the site is served from (needed on GitHub Pages). */
@@ -43,7 +44,7 @@ export const nav = [
 
 export const about = {
   story:
-    "We started with a simple idea: buyers of Kukhura Dana should get the same quality on the hundredth order as on the first. Today we supply households, retailers and bulk buyers with clear prices and delivery dates we keep.",
+    "Maa Girija Livestock Janakpur ma kukhura palne kisan ra pasal haru lai dana ra challa supply garchha. Poshak pellet dana dekhi challa samma, tapailai chahine saman ek thau ma.",
   cards: [
     { icon: "target", title: "Our mission", text: "Supply dependable Kukhura Dana at a fair price, and make ordering it easy." },
     { icon: "eye", title: "Our vision", text: "To be the first name buyers think of when they need Kukhura Dana." },
@@ -73,6 +74,13 @@ export const products = [
     image: "/images/dana-stock.svg",
     text: "Pasal ra farm ko lagi thok ma dana.",
     features: ["Thok mulya", "Delivery ko samaya tay", "Sidha samparka"],
+  },
+  {
+    id: "challa",
+    name: "Kukhura ko Challa",
+    image: "/images/challa.svg",
+    text: "Farm ko lagi kukhura ko challa.",
+    features: ["Order anusar supply", "Delivery ko byabastha", "Mulya ko lagi call garnuhos"],
   },
 ] as const;
 

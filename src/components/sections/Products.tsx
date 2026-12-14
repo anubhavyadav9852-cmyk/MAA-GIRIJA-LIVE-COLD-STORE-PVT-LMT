@@ -14,7 +14,7 @@ export function Products() {
 
   return (
     <Section id="products" title="Our products" intro={`Choose the ${site.product} supply that suits you. We quote each order by quantity and delivery location.`}>
-      <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-4">
         {products.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.1}>
             <article className="glass card group flex h-full flex-col overflow-hidden rounded-[2rem]">

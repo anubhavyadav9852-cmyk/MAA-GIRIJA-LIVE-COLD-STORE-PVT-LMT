@@ -24,7 +24,7 @@ function Seal() {
       <div className="glass grid aspect-square w-[72%] place-items-center rounded-full shadow-[0_0_120px_-10px_var(--glow),inset_0_0_60px_var(--glow)]">
         <div className="px-4 text-center">
           <p className="font-display text-4xl leading-tight text-gold sm:text-5xl">Maa Girija</p>
-          <p className="mt-2 text-sm text-muted">Live Cold Store Pvt. Ltd.</p>
+          <p className="mt-2 text-sm text-muted">Livestock, Janakpur</p>
         </div>
       </div>
     </div>
@@ -50,9 +50,9 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
         <div className="rise text-center lg:text-left">
-          <h1 className="text-5xl leading-[1.05] sm:text-7xl xl:text-8xl">Premium {site.product.replace(/ /g, "\u00a0")} Supplier</h1>
+          <h1 className="text-5xl leading-[1.05] sm:text-7xl xl:text-8xl">{site.product.replace(/ /g, "\u00a0")} ra Challa Supplier</h1>
           <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted lg:mx-0">
-            Delivering high-quality {site.product} with trusted service, competitive pricing, and reliable supply.
+            Delivering high-quality {site.supplies} with trusted service, competitive pricing, and reliable supply.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
             <ButtonLink href="#contact">Get Quote</ButtonLink>

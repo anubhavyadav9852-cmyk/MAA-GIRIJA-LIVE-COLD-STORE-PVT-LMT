@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap" });
 const body = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
-const title = `Premium ${site.product} Supplier | ${site.name}`;
+const title = `${site.supplies} Supplier | ${site.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

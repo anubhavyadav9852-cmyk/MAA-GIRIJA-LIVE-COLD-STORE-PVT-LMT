@@ -1,4 +1,4 @@
-# Maa Girija Live Cold Store website
+# Maa Girija Livestock website
 
 Next.js 15 (App Router), React, TypeScript, Tailwind CSS 4, Framer Motion.
 
