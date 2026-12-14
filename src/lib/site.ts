@@ -55,6 +55,13 @@ export const about = {
 
 export const products = [
   {
+    id: "bps",
+    name: "BPS Dana",
+    image: "/images/dana-bps.svg",
+    text: "BPS dana ko supply.",
+    features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
+  },
+  {
     id: "b1",
     name: "Poshak B1 Dana",
     image: "/images/dana-b1.svg",
@@ -67,6 +74,20 @@ export const products = [
     image: "/images/dana-b2.svg",
     text: "Broiler kukhura ko lagi B2 pellet dana, 29 dekhi 42 din samma.",
     features: ["29 dekhi 42 din ko lagi", "50 kg ko bora", "Made in Nepal"],
+  },
+  {
+    id: "l3",
+    name: "L3 Dana",
+    image: "/images/dana-l3.svg",
+    text: "L3 dana ko supply.",
+    features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
+  },
+  {
+    id: "c2",
+    name: "C2 Dana",
+    image: "/images/dana-c2.svg",
+    text: "C2 dana ko supply.",
+    features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
   },
   {
     id: "bulk",
@@ -98,7 +119,7 @@ export const stats = [
   { label: "Happy customers", value: 500, suffix: "+" },
   { label: "Orders completed", value: 1200, suffix: "+" },
   { label: "Years of experience", value: 10, suffix: "" },
-  { label: "Product varieties", value: 3, suffix: "" },
+  { label: "Product varieties", value: 6, suffix: "" },
 ] as const;
 
 const galleryItems = [
