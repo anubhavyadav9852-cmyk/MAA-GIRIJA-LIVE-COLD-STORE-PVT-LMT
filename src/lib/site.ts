@@ -64,22 +64,22 @@ export const products = [
   {
     id: "b1",
     name: "Poshak B1 Dana",
-    image: "/images/dana-b1.svg",
+    image: "/images/card-broiler.jpg",
     text: "Broiler kukhura ko lagi B1 dana.",
     features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
   },
   {
     id: "b2",
     name: "Poshak B2 Dana",
-    image: "/images/dana-b2.svg",
+    image: "/images/card-broiler.jpg",
     text: "Broiler kukhura ko lagi B2 pellet dana, 29 dekhi 42 din samma.",
     features: ["29 dekhi 42 din ko lagi", "50 kg ko bora", "Made in Nepal"],
   },
   {
     id: "l3",
-    name: "L3 Dana",
-    image: "/images/dana-l3.svg",
-    text: "L3 dana ko supply.",
+    name: "Poshak L3 Dana",
+    image: "/images/card-l3.jpg",
+    text: "Layer kukhura ko lagi L3 dana.",
     features: ["Bora ma packing", "Thorai wa dherai order", "Delivery ko byabastha"],
   },
   {
@@ -92,7 +92,7 @@ export const products = [
   {
     id: "bulk",
     name: "Thok Supply",
-    image: "/images/dana-stock.svg",
+    image: "/images/card-stock.jpg",
     text: "Pasal ra farm ko lagi thok ma dana.",
     features: ["Thok mulya", "Delivery ko samaya tay", "Sidha samparka"],
   },
@@ -122,20 +122,13 @@ export const stats = [
   { label: "Product varieties", value: 6, suffix: "" },
 ] as const;
 
-const galleryItems = [
-  ["dana-b2", "B2 dana ko bora", 600],
-  ["dana-b1", "B1 dana ko bora", 600],
-  ["dana-stock", "Milayera rakhiyeka dana ka bora", 600],
-  ["dana-pellet", "Dana ko illustration", 900],
-  ["dana-truck", "Dana delivery gadi", 600],
-  ["dana-stack", "Godam ma dana ka bora", 900],
-] as const;
-
-export const gallery = galleryItems.map(([file, alt, height]) => {
-  // "poshak-" files are real photos; the others are drawings until photos replace them.
-  const photo = file.startsWith("poshak-");
-  return { src: `/images/${file}.${photo ? "jpg" : "svg"}`, alt: photo ? alt : `${alt} (illustration)`, width: photo ? 1200 : 800, height };
-});
+export const gallery = [
+  { src: "/images/poshak-godam.jpg", alt: "Godam ma rakhiyeka Poshak dana ka bora", width: 1060, height: 1200 },
+  { src: "/images/poshak-broiler.jpg", alt: "Poshak broiler dana ko bora", width: 370, height: 544 },
+  { src: "/images/dana-pellet.svg", alt: "Pellet dana (illustration)", width: 800, height: 900 },
+  { src: "/images/challa.svg", alt: "Kukhura ko challa (illustration)", width: 800, height: 600 },
+  { src: "/images/dana-truck.svg", alt: "Dana delivery gadi (illustration)", width: 800, height: 600 },
+];
 
 /** Namuna matra. Replace with real customers' words, published with their permission. */
 export const testimonials = [
